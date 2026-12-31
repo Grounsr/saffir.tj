@@ -64,7 +64,8 @@
       var max = document.documentElement.scrollHeight - vh;
       if (dockRing) dockRing.style.strokeDashoffset = (100 - (max > 0 ? y / max : 0) * 100).toFixed(2);
       var atContact = contact && contact.getBoundingClientRect().top < vh * 0.7;
-      dock.classList.toggle('show', y > vh * 0.75 && !atContact && !menu.classList.contains('open'));
+      var inJourney = document.documentElement.classList.contains('on-journey');
+      dock.classList.toggle('show', y > vh * 0.75 && !inJourney && !atContact && !menu.classList.contains('open'));
     }
   }
 
